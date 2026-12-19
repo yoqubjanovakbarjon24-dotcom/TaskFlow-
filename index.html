@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="davifon.jpg">
+    <title>Advanced Task Manager</title>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">T</div>
+            <h2>TaskFlow</h2>
+        </div>
+
+        <div class="profile">
+            <div class="profile-img">A</div>
+            <div>
+                <h3>Akbarjon</h3>
+                <p>Personal Workspace</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#tasks">My Tasks</a>
+            <a href="#today">Today</a>
+            <a href="#upcoming">Upcoming</a>
+            <a href="#completed">Completed</a>
+        </nav>
+
+        <p class="menu-title">CATEGORIES</p>
+
+        <div class="categories">
+            <a href="#tasks">Personal</a>
+            <a href="#tasks">Work</a>
+            <a href="#tasks">Study</a>
+            <a href="#tasks">Other</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <h3>Stay productive!</h3>
+            <p>Small steps lead to big achievements.</p>
+        </div>
+    </div>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="date" id="currentDate">Today</p>
+                <h1>My Workspace</h1>
+            </div>
+            <div class="top-actions">
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <section class="welcome" id="dashboard">
+            <div class="welcome-text">
+                <p>YOUR PRODUCTIVITY SPACE</p>
+                <h2>Make today<br>count.</h2>
+                <span>Organize your tasks and achieve your goals.</span>
+                <a href="#tasks" class="welcome-btn">Explore Tasks</a>
+            </div>
+            <div class="welcome-image">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" alt="Workspace">
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Total Tasks</p>
+                    <span>01</span>
+                </div>
+                <h2 id="totalTasks">0</h2>
+                <p class="stat-info">All your tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Completed</p>
+                    <span>02</span>
+                </div>
+                <h2 id="completedTasks">0</h2>
+                <p class="stat-info">Successfully finished</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Pending</p>
+                    <span>03</span>
+                </div>
+                <h2 id="pendingTasks">0</h2>
+                <p class="stat-info">Waiting for action</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top">
+                    <p>Progress</p>
+                    <span>04</span>
+                </div>
+                <h2 id="progressNumber">0%</h2>
+                <div class="progress">
+                    <div id="progressBar"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-section" id="today">
+            <div class="section-heading">
+                <div>
+                    <p class="small-title">DAILY OVERVIEW</p>
+                    <h2>Quick Overview</h2>
+                </div>
+                <span class="live-label">● Live Statistics</span>
+            </div>
+
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <h3>Focus on today</h3>
+                    <p>Keep your attention on important tasks.</p>
+                    <div class="overview-number" id="todayTasks">0</div>
+                    <span>Tasks for today</span>
+                </div>
+
+                <div class="overview-card">
+                    <h3>Completed work</h3>
+                    <p>Your finished tasks are growing.</p>
+                    <div class="overview-number" id="overviewCompleted">0</div>
+                    <span>Tasks completed</span>
+                </div>
+
+                <div class="overview-card">
+                    <h3>Keep going</h3>
+                    <p>Every completed task is progress.</p>
+                    <div class="overview-number">+</div>
+                    <span>Stay productive</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="task-section" id="tasks">
+            <div class="section-heading">
+                <div>
+                    <p class="small-title">TASK MANAGEMENT</p>
+                    <h2>My Tasks</h2>
+                </div>
+                <button class="add-btn" id="openForm">+ Add New Task</button>
+            </div>
+
+            <div class="task-tools">
+                <input type="text" id="searchInput" placeholder="Search your tasks...">
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="priorityFilter">
+                    <option value="All">All Priorities</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+            <div class="task-list" id="taskList">
+                <div class="empty-state">
+                    <h3>No tasks yet</h3>
+                    <p>Add your first task to get started!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="focus-section">
+            <div class="section-heading">
+                <div>
+                    <p class="small-title">YOUR ORGANIZATION</p>
+                    <h2>Focus & Planning</h2>
+                </div>
+            </div>
+
+            <div class="focus-grid">
+                <div class="focus-card">
+                    <div class="focus-img">
+                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700" alt="Planning">
+                    </div>
+                    <h3>Plan Your Day</h3>
+                    <p>Prepare your tasks and make your day more organized.</p>
+                </div>
+
+                <div class="focus-card">
+                    <div class="focus-img">
+                        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=700" alt="Working">
+                    </div>
+                    <h3>Stay Focused</h3>
+                    <p>Give attention to one task at a time.</p>
+                </div>
+
+                <div class="focus-card">
+                    <div class="focus-img">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700" alt="Success">
+                    </div>
+                    <h3>Reach Your Goals</h3>
+                    <p>Track your progress and celebrate every achievement.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="upcoming-section" id="upcoming">
+            <div class="section-heading">
+                <div>
+                    <p class="small-title">YOUR PRIORITIES</p>
+                    <h2>Priority Guide</h2>
+                </div>
+            </div>
+
+            <div class="priority-grid">
+                <div class="priority-card high">
+                    <span class="priority-dot"></span>
+                    <h3>High Priority</h3>
+                    <p>Important tasks that need your attention first.</p>
+                    <h2 id="highCount">0</h2>
+                </div>
+
+                <div class="priority-card medium">
+                    <span class="priority-dot"></span>
+                    <h3>Medium Priority</h3>
+                    <p>Tasks that should be completed soon.</p>
+                    <h2 id="mediumCount">0</h2>
+                </div>
+
+                <div class="priority-card low">
+                    <span class="priority-dot"></span>
+                    <h3>Low Priority</h3>
+                    <p>Tasks that can wait until later.</p>
+                    <h2 id="lowCount">0</h2>
+                </div>
+            </div>
+        </section>
+        <section class="completed-section" id="completed">
+            <div class="section-heading">
+                <div>
+                    <p class="small-title">ACHIEVEMENTS</p>
+                    <h2>Completed Tasks</h2>
+                </div>
+                <span class="completed-badge">Your achievements</span>
+            </div>
+
+            <div class="completed-box">
+                <div>
+                    <h3>Great work!</h3>
+                    <p>Every finished task brings you closer to your goals.</p>
+                </div>
+                <h2 id="completedBottom">0</h2>
+            </div>
+        </section>
+
+        <section class="quote-section">
+            <p>DAILY MOTIVATION</p>
+            <h2>"Success is the sum of small efforts repeated day in and day out."</h2>
+            <span>Keep moving forward.</span>
+        </section>
+
+        <footer>
+            <h2>TaskFlow.</h2>
+            <p>Organize your life. Complete your goals.</p>
+            <div class="footer-line"></div>
+            <span>© 2026 TaskFlow. All rights reserved.</span>
+        </footer>
+
+    </main>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-heading">
+                <h2 id="modalTitle">Create New Task</h2>
+                <button id="closeForm">×</button>
+            </div>
+
+            <form id="taskForm">
+                <label>Task Name</label>
+                <input type="text" id="taskName" placeholder="Enter task name" required>
+
+                <label>Description</label>
+                <textarea id="taskDescription" placeholder="Write task details"></textarea>
+                <label>Category</label>
+                <select id="taskCategory">
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Priority</label>
+                <select id="taskPriority">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <label>Deadline</label>
+                <input type="date" id="taskDate">
+
+                <button type="submit" class="save-btn">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
